@@ -71,6 +71,9 @@ type Ingester struct {
 	pollInterval time.Duration
 	log          *slog.Logger
 
+	// wait is how Run pauses, replaced by tests.
+	wait func(context.Context, time.Duration) error
+
 	// external is the counterparty account for each org, memoised.
 	//
 	// Per org, not global: value crossing one tenant's boundary is nothing to
@@ -103,6 +106,7 @@ func New(s *store.Store, pool *pgxpool.Pool, cfg Config) (*Ingester, error) {
 	return &Ingester{
 		store: s, pool: pool,
 		pageSize: pageSize, pollInterval: poll, log: log,
+		wait:     sleep,
 		external: make(map[ledger.OrgID]ledger.AccountID),
 	}, nil
 }
@@ -163,7 +167,7 @@ func (i *Ingester) Run(ctx context.Context, src Source) error {
 					"source", src.Name(), "error", err)
 				failing = msg
 			}
-			if sleepErr := sleep(ctx, jitter(backoff)); sleepErr != nil {
+			if sleepErr := i.wait(ctx, jitter(backoff)); sleepErr != nil {
 				return sleepErr
 			}
 			backoff = min(backoff*2, maxBackoff)
@@ -178,7 +182,7 @@ func (i *Ingester) Run(ctx context.Context, src Source) error {
 		// A short page means we have caught up with the chain; anything else
 		// means there is more waiting and we should not pause.
 		if uint(n) < i.pageSize {
-			if err := sleep(ctx, i.pollInterval); err != nil {
+			if err := i.wait(ctx, i.pollInterval); err != nil {
 				return err
 			}
 		}
