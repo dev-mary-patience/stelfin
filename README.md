@@ -254,7 +254,7 @@ rather than an error.
 | `cmd/stelfin-dev`   | The same server for a laptop: embedded Postgres, `.env`.    |
 | `cmd/stelfinctl`    | The operator's tool: list workspaces, suspend or resume one. |
 | `connector/`        | The connector model and guard (`egress`, `mcpclient`, `sheets`, `webhook`). |
-| `mcp/`              | stelfin as an MCP server at `POST /mcp`: read, and a tier that can only draft. |
+| `mcp/`              | stelfin as an MCP server at `POST /mcp`: read, and a tier that can only draft. [Connecting an agent](docs/mcp.md). |
 | `e2e/`              | The whole flow against live testnet (`make e2e`).           |
 
 ## Documentation

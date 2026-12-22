@@ -187,7 +187,7 @@ bot's replies open somebody else's page.
 | an admin | `/connect` | A code that adds another server or group to this workspace. |
 | a space admin | `/connect <code>` | In the new space: joins it to the workspace the code came from. |
 | a member with two accounts | `/link_code`, then `/claim <code>` | From the account with a wallet, then the other: one member, both platforms. |
-| an admin | `/agent-token <label>` | A read-only token for an outside agent, over MCP at `POST /mcp`. Shown once. |
+| an admin | `/agent-token <label>` | A read-only token for an outside agent, over MCP at `POST /mcp`. Shown once. [Connecting an agent](mcp.md). |
 | an admin | `/agent-tokens`, `/agent-revoke <n>` | List them, and withdraw one. |
 | an admin | `/connector add payroll sheets` | Registers a connector. Grants it nothing. Kinds: sheets, mcp, webhook. |
 | an admin | `/connector setup rates` | A page where an MCP server's or webhook's address and token are entered — never in chat. |
