@@ -128,8 +128,8 @@ func TestPathPaymentMovements(t *testing.T) {
 		record, err := recordOf(op)
 		must(t, err, name)
 		want := []Movement{
-			{From: c.from, AssetType: c.sent.Type, AssetCode: c.sent.Code, AssetIssuer: c.sent.Issuer, Amount: money.MustParse("9")},
-			{To: c.to, AssetType: c.got.Type, AssetCode: c.got.Code, AssetIssuer: c.got.Issuer, Amount: money.MustParse("5")},
+			{From: c.from, Counterparty: c.to, AssetType: c.sent.Type, AssetCode: c.sent.Code, AssetIssuer: c.sent.Issuer, Amount: money.MustParse("9")},
+			{To: c.to, Counterparty: c.from, AssetType: c.got.Type, AssetCode: c.got.Code, AssetIssuer: c.got.Issuer, Amount: money.MustParse("5")},
 		}
 		if len(record.Movements) != 2 || record.Movements[0] != want[0] || record.Movements[1] != want[1] {
 			t.Errorf("%s: movements = %+v", name, record.Movements)
